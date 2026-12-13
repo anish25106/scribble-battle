@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Scribble Battle – Draw. Guess. Win.</title>
+  <meta name="description" content="Scribble Battle is a free multiplayer drawing and guessing game. Draw words, guess your friends' doodles and climb the leaderboard." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-view="landing">
+
+  <!-- Animated background doodles -->
+  <div class="bg-anim" aria-hidden="true">
+    <span style="--x:8%;--d:0s;--s:46px">✏️</span><span style="--x:22%;--d:4s;--s:34px">⭐</span>
+    <span style="--x:38%;--d:8s;--s:52px">🎨</span><span style="--x:55%;--d:2s;--s:38px">🖌️</span>
+    <span style="--x:70%;--d:6s;--s:44px">💡</span><span style="--x:84%;--d:10s;--s:36px">🏆</span>
+    <span style="--x:94%;--d:3s;--s:48px">✨</span><span style="--x:14%;--d:12s;--s:40px">🖍️</span>
+  </div>
+
+  <!-- ===================== NAVIGATION ===================== -->
+  <header class="navbar">
+    <a href="#" class="logo" data-go="landing" aria-label="Scribble Battle home">
+      <span class="logo-mark">✏️</span><span class="logo-text">Scribble<b>Battle</b></span>
+    </a>
+    <button class="icon-btn nav-toggle" id="navToggle" aria-label="Open menu" title="Menu">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#" data-go="landing" data-nav="landing">Home</a>
+      <a href="#" data-go="lobby" data-nav="lobby">Play</a>
+      <a href="#" data-go="rules" data-nav="rules">How to Play</a>
+      <a href="#" data-go="profile" data-nav="profile">Profile</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="btnSound" title="Sound on – click to mute" aria-label="Toggle sound">🔊</button>
+      <button class="icon-btn" id="btnTheme" title="Switch to light theme" aria-label="Toggle theme">🌙</button>
+      <div id="navAuth" class="nav-auth"></div>
+    </div>
+  </header>
+
+  <main id="app">
+
+    <!-- ===================== LANDING ===================== -->
+    <section id="view-landing" class="view active">
+      <div class="hero">
+        <div class="hero-text">
+          <span class="badge">🎮 Free multiplayer drawing game</span>
+          <h1>Draw it. <span class="grad">Guess it.</span><br />Win the <span class="grad2">battle!</span></h1>
+          <p class="lead">Grab your friends, sketch silly words and race the clock to guess each other's doodles. Fast rounds, big laughs, real-time fun.</p>
+          <div class="hero-cta">
+            <button class="btn btn-primary btn-lg pulse" data-go="lobby">▶ Play Now</button>
+            <button class="btn btn-ghost btn-lg" data-auth="signup">Create account</button>
+          </div>
+          <div class="hero-stats">
+            <div><b>2–8</b><span>players per room</span></div>
+            <div><b>150+</b><span>words to draw</span></div>
+            <div><b>Live</b><span>real-time canvas</span></div>
+          </div>
+        </div>
+
+        <!-- Animated game preview -->
+        <div class="preview" aria-label="Game preview">
+          <div class="preview-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="preview-title">Round 2/3 · <b>_ _ _ _ _</b></span><span class="preview-timer">⏱ 42</span></div>
+          <div class="preview-body">
+            <div class="preview-canvas">
+              <svg viewBox="0 0 300 220" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path class="draw d1" d="M60 120 L60 180 L190 180 L190 120" stroke="#7c5cff" stroke-width="7" />
+                <path class="draw d2" d="M45 125 L125 65 L205 125 Z" stroke="#ff4fa3" stroke-width="7" />
+                <path class="draw d3" d="M105 180 L105 140 L145 140 L145 180" stroke="#22d3ee" stroke-width="6" />
+                <circle class="draw d4" cx="235" cy="50" r="22" stroke="#fbbf24" stroke-width="6" />
+                <path class="draw d5" d="M235 15 V5 M235 85 V95 M200 50 H190 M270 50 H280" stroke="#fbbf24" stroke-width="5" />
+              </svg>
+              <span class="pencil">✏️</span>
+            </div>
+            <div class="preview-chat">
+              <div class="bubble b1"><b>Mia:</b> a tent?</div>
+              <div class="bubble b2"><b>Raj:</b> castle!</div>
+              <div class="bubble b3 ok"><b>Zoe</b> guessed the word! +420</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="section">
+        <h2 class="section-title">How to <span class="grad">play</span></h2>
+        <div class="steps">
+          <div class="card step"><div class="step-num">1</div><div class="step-ico">🚪</div><h3>Join a room</h3><p>Create a private room, enter a friend's code, or use quick match.</p></div>
+          <div class="card step"><div class="step-num">2</div><div class="step-ico">🖌️</div><h3>Draw the word</h3><p>When it's your turn, pick one of three words and sketch it. No letters allowed!</p></div>
+          <div class="card step"><div class="step-num">3</div><div class="step-ico">💬</div><h3>Guess fast</h3><p>Type your guess in the chat. The quicker you are, the more points you earn.</p></div>
+          <div class="card step"><div class="step-num">4</div><div class="step-ico">🏆</div><h3>Win the crown</h3><p>After all rounds the player with the most points wins the battle.</p></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Game <span class="grad2">features</span></h2>
+        <div class="features">
+          <div class="card feature"><span>⚡</span><h3>Real-time drawing</h3><p>Every stroke appears instantly on all screens using Socket.IO.</p></div>
+          <div class="card feature"><span>🎨</span><h3>Full art toolkit</h3><p>Pencil, brush, eraser, 18 colours, sizes, undo, redo and clear.</p></div>
+          <div class="card feature"><span>🎯</span><h3>Smart scoring</h3><p>Faster guesses and harder words earn bigger rewards.</p></div>
+          <div class="card feature"><span>🧑‍🤝‍🧑</span><h3>Private rooms</h3><p>Share a 5-letter code or link and play with friends only.</p></div>
+          <div class="card feature"><span>📈</span><h3>Profiles & stats</h3><p>Track wins, total points, best score and your game history.</p></div>
+          <div class="card feature"><span>🌗</span><h3>Dark & light themes</h3><p>Comfortable on any screen: phone, tablet or desktop.</p></div>
+        </div>
+      </section>
+
+      <section class="section cta-band card">
+        <h2>Ready to doodle?</h2>
+        <p>No download needed. Play instantly as a guest or sign up to save your stats.</p>
+        <div class="hero-cta center">
+          <button class="btn btn-primary btn-lg" data-go="lobby">▶ Play Now</button>
+          <button class="btn btn-ghost btn-lg" data-auth="login">Log in</button>
+        </div>
+      </section>
+      <footer class="footer">Scribble Battle · SYCS Field Project · Built with HTML, CSS, JavaScript, Node.js, Express &amp; Socket.IO</footer>
+    </section>
+
+    <!-- ===================== AUTH ===================== -->
+    <section id="view-auth" class="view">
+      <div class="auth-card card">
+        <h2>Welcome, artist! 🎨</h2>
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-tab="login">Log in</button>
+          <button class="tab" data-tab="signup">Sign up</button>
+          <button class="tab" data-tab="guest">Play as guest</button>
+        </div>
+
+        <form id="formLogin" class="auth-form" data-form="login" novalidate>
+          <label>Username<input id="loginUser" type="text" autocomplete="username" placeholder="your_username" maxlength="16" /></label>
+          <label>Password<input id="loginPass" type="password" autocomplete="current-password" placeholder="••••••" /></label>
+          <p class="form-error" id="loginError" role="alert"></p>
+          <button class="btn btn-primary btn-block" type="submit">Log in</button>
+          <p class="muted small center">No account yet? <a href="#" data-auth="signup">Sign up</a></p>
+        </form>
+
+        <form id="formSignup" class="auth-form hidden" data-form="signup" novalidate>
+          <label>Username<input id="signUser" type="text" autocomplete="username" placeholder="3-16 letters, numbers, _" maxlength="16" /></label>
+          <label>Password<input id="signPass" type="password" autocomplete="new-password" placeholder="At least 6 characters" /></label>
+          <label>Confirm password<input id="signPass2" type="password" autocomplete="new-password" placeholder="Repeat password" /></label>
+          <div class="field-label">Pick your avatar</div>
+          <div class="avatar-picker" id="signAvatars"></div>
+          <p class="form-error" id="signError" role="alert"></p>
+          <button class="btn btn-primary btn-block" type="submit">Create account</button>
+        </form>
+
+        <form id="formGuest" class="auth-form hidden" data-form="guest" novalidate>
+          <p class="muted small">Jump straight in. Guest stats are not saved – sign up later to keep your progress.</p>
+          <label>Display name<input id="guestName" type="text" placeholder="e.g. DoodleKing" maxlength="16" /></label>
+          <div class="field-label">Pick your avatar</div>
+          <div class="avatar-picker" id="guestAvatars"></div>
+          <p class="form-error" id="guestError" role="alert"></p>
+          <button class="btn btn-primary btn-block" type="submit">Continue as guest</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===================== LOBBY ===================== -->
+    <section id="view-lobby" class="view">
+      <div class="page-head">
+        <div><h2>Game Lobby</h2><p class="muted">Choose how you want to play.</p></div>
+        <div class="identity card" id="lobbyIdentity"></div>
+      </div>
+      <div class="lobby-grid">
+        <div class="card lobby-card">
+          <div class="lobby-ico">🔒</div>
+          <h3>Create private room</h3>
+          <p class="muted small">Set up your own game and invite friends with a code.</p>
+          <div class="settings-grid">
+            <label>Rounds<select id="createRounds"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>8</option></select></label>
+            <label>Draw time<select id="createTime"><option value="40">40 sec</option><option value="60">60 sec</option><option value="80" selected>80 sec</option><option value="120">120 sec</option></select></label>
+            <label>Words<select id="createDiff"><option value="mixed" selected>Mixed</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></label>
+          </div>
+          <button class="btn btn-primary btn-block" id="btnCreate">Create room</button>
+        </div>
+
+        <div class="card lobby-card">
+          <div class="lobby-ico">🔑</div>
+          <h3>Join with code</h3>
+          <p class="muted small">Got a room code from a friend? Enter it below.</p>
+          <input id="joinCode" class="code-input" type="text" maxlength="5" placeholder="ABCDE" autocomplete="off" spellcheck="false" />
+          <button class="btn btn-accent btn-block" id="btnJoin">Join room</button>
+        </div>
+
+        <div class="card lobby-card">
+          <div class="lobby-ico">⚡</div>
+          <h3>Quick match</h3>
+          <p class="muted small">Jump into a random public room with other players. If none is open, a new one is created for you.</p>
+          <button class="btn btn-cyan btn-block" id="btnQuick">Find a match</button>
+        </div>
+
+        <div class="card lobby-card top-card">
+          <h3>🏅 Top players</h3>
+          <ol id="topPlayers" class="top-list"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== WAITING ROOM ===================== -->
+    <section id="view-room" class="view">
+      <div class="room-wrap">
+        <div class="card room-head">
+          <div>
+            <div class="muted small">Room code</div>
+            <div class="room-code" id="roomCode">-----</div>
+            <span class="pill" id="roomType">Private</span> <span class="pill" id="roomCount">1/8 players</span>
+          </div>
+          <div class="room-share">
+            <button class="btn btn-ghost" id="btnCopyCode" title="Copy the room code">📋 Copy code</button>
+            <button class="btn btn-ghost" id="btnCopyLink" title="Copy an invite link to share">🔗 Copy invite link</button>
+          </div>
+        </div>
+
+        <div class="room-grid">
+          <div class="card">
+            <h3>Players in room</h3>
+            <div class="room-players" id="roomPlayers"></div>
+          </div>
+          <div class="card">
+            <h3>Game settings</h3>
+            <p class="muted small" id="settingsNote">Only the host can change these.</p>
+            <div class="settings-grid col">
+              <label>Rounds<select id="setRounds"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>8</option></select></label>
+              <label>Draw time<select id="setTime"><option value="40">40 sec</option><option value="60">60 sec</option><option value="80">80 sec</option><option value="120">120 sec</option></select></label>
+              <label>Words<select id="setDiff"><option value="mixed">Mixed</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></label>
+            </div>
+            <p class="room-hint" id="roomHint"></p>
+            <div class="room-buttons">
+              <button class="btn btn-accent btn-block" id="btnReady">I'm ready</button>
+              <button class="btn btn-primary btn-block hidden" id="btnStart">▶ Start game</button>
+              <button class="btn btn-danger-ghost btn-block" id="btnLeaveRoom">Leave room</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== GAME ===================== -->
+    <section id="view-game" class="view">
+      <div class="game-grid">
+        <aside class="panel players-panel">
+          <h3>Players</h3>
+          <ul id="scoreboard" class="scoreboard"></ul>
+          <button class="btn btn-danger-ghost btn-block small-btn" id="btnLeaveGame">Leave game</button>
+        </aside>
+
+        <div class="center-col">
+          <div class="panel topbar">
+            <div class="round-pill" id="roundInfo">Round 1/3</div>
+            <div class="hint-box">
+              <div class="hint-label" id="hintLabel">Waiting…</div>
+              <div class="hint" id="hint"></div>
+            </div>
+            <div class="timer" title="Time left">
+              <svg viewBox="0 0 60 60"><circle class="ring-bg" cx="30" cy="30" r="26" /><circle class="ring" id="timerRing" cx="30" cy="30" r="26" /></svg>
+              <span id="timerNum">0</span>
+            </div>
+          </div>
+
+          <div class="canvas-wrap">
+            <canvas id="board" aria-label="Drawing canvas"></canvas>
+            <div class="canvas-msg" id="canvasMsg"></div>
+          </div>
+
+          <div class="panel toolbar hidden" id="toolbar">
+            <div class="tool-group">
+              <button class="tool active" data-tool="pencil" title="Pencil (thin, precise lines)">✏️</button>
+              <button class="tool" data-tool="brush" title="Brush (thick, bold strokes)">🖌️</button>
+              <button class="tool" data-tool="eraser" title="Eraser">🧽</button>
+            </div>
+            <div class="tool-group colors" id="colors"></div>
+            <div class="tool-group size-group" title="Brush size">
+              <span class="size-dot" id="sizeDot"></span>
+              <input type="range" id="sizeRange" min="2" max="30" value="6" aria-label="Brush size" />
+            </div>
+            <div class="tool-group">
+              <button class="tool" id="btnUndo" title="Undo (Ctrl+Z)">↶</button>
+              <button class="tool" id="btnRedo" title="Redo (Ctrl+Y)">↷</button>
+              <button class="tool danger" id="btnClear" title="Clear the whole canvas">🗑️</button>
+            </div>
+          </div>
+          <div class="panel guess-note" id="guessNote">👀 Watch the drawing and type your guess in the chat!</div>
+        </div>
+
+        <aside class="panel chat-panel">
+          <h3>Guesses &amp; chat</h3>
+          <div class="chat-log" id="chatLog" aria-live="polite"></div>
+          <form id="chatForm" class="chat-form" autocomplete="off">
+            <input id="chatInput" type="text" maxlength="100" placeholder="Type your guess…" aria-label="Your guess" />
+            <button class="btn btn-primary" type="submit" title="Send guess">➤</button>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================== PROFILE ===================== -->
+    <section id="view-profile" class="view">
+      <div class="profile-wrap">
+        <div class="card profile-head" id="profileHead"></div>
+        <div class="stat-grid" id="profileStats"></div>
+        <div class="card" id="avatarCard">
+          <h3>Change avatar</h3>
+          <div class="avatar-picker" id="profileAvatars"></div>
+        </div>
+        <div class="card">
+          <h3>Game history</h3>
+          <div class="table-wrap">
+            <table class="history" id="historyTable">
+              <thead><tr><th>Date</th><th>Result</th><th>Rank</th><th>Score</th><th>Players</th></tr></thead>
+              <tbody id="historyBody"></tbody>
+            </table>
+          </div>
+          <div class="empty" id="historyEmpty"><div>🖼️</div><p>No games yet. Play your first game and it will show up here!</p><button class="btn btn-primary" data-go="lobby">Play now</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== RULES ===================== -->
+    <section id="view-rules" class="view">
+      <div class="rules-wrap">
+        <h2>Rules &amp; Instructions</h2>
+        <div class="card rules-card">
+          <h3>🎯 Goal</h3>
+          <p>Score the most points by guessing words quickly and by drawing so well that others can guess your word.</p>
+          <h3>🔁 A turn</h3>
+          <ol>
+            <li>The drawer gets <b>3 words</b> and has <b>15 seconds</b> to pick one (a random word is chosen if they wait).</li>
+            <li>The drawer draws it. They may <b>not</b> write the word, talk about it or type in the chat.</li>
+            <li>Everyone else types guesses in the chat. Close guesses get a private "very close!" hint.</li>
+            <li>Letters of the word are revealed slowly as time runs out.</li>
+            <li>The turn ends when everyone has guessed or the time is up. Then the next player draws.</li>
+          </ol>
+          <h3>🧮 Scoring</h3>
+          <table class="score-table">
+            <tr><td>Correct guess</td><td>50 – 500 points. The earlier you guess, the more you get.</td></tr>
+            <tr><td>Word difficulty bonus</td><td>Easy ×1 · Medium ×1.25 · Hard ×1.5</td></tr>
+            <tr><td>Drawer reward</td><td>25% of every correct guesser's points</td></tr>
+            <tr><td>Winner</td><td>Highest total after all rounds. Each player draws once per round.</td></tr>
+          </table>
+          <h3>🖌️ Tools</h3>
+          <p>Pencil (thin) · Brush (thick) · Eraser · colour palette · size slider · Undo (Ctrl+Z) · Redo (Ctrl+Y) · Clear.</p>
+          <h3>👥 Rooms</h3>
+          <p>Rooms hold 2–8 players. The host sets rounds, draw time and word difficulty; everyone else presses <b>Ready</b>, then the host starts the game. Games can only be joined from the lobby.</p>
+          <div class="hero-cta"><button class="btn btn-primary" data-go="lobby">▶ Start playing</button></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== GAME OVERLAYS ===================== -->
+  <div class="overlay hidden" id="ovCountdown"><div class="count-num" id="countNum">3</div><p>Get ready to draw!</p></div>
+
+  <div class="overlay hidden" id="ovChoose">
+    <div class="overlay-card">
+      <h2 id="chooseTitle">Choose a word</h2>
+      <p class="muted" id="chooseSub"></p>
+      <div class="choose-cards" id="chooseCards"></div>
+      <div class="choose-timer">⏱ <span id="chooseTimer">15</span>s</div>
+    </div>
+  </div>
+
+  <div class="overlay hidden" id="ovTurnEnd">
+    <div class="overlay-card">
+      <h3 id="turnEndTitle">Time's up!</h3>
+      <div class="reveal-word" id="turnEndWord"></div>
+      <ul class="delta-list" id="turnEndList"></ul>
+      <p class="muted small">Next turn starting…</p>
+    </div>
+  </div>
+
+  <div class="overlay hidden" id="ovGameOver">
+    <div class="overlay-card wide">
+      <h2>🏆 Game over!</h2>
+      <p class="winner-line" id="winnerLine"></p>
+      <div class="podium" id="podium"></div>
+      <ol class="final-board" id="finalBoard"></ol>
+      <div class="room-buttons row">
+        <button class="btn btn-primary" id="btnPlayAgain">🔁 Play again</button>
+        <button class="btn btn-ghost" id="btnGameOverLeave">Back to lobby</button>
+      </div>
+      <p class="muted small" id="gameOverNote"></p>
+    </div>
+  </div>
+
+  <!-- Generic UI pieces -->
+  <canvas id="confetti"></canvas>
+  <div id="toasts" aria-live="polite"></div>
+  <div class="loader hidden" id="loader"><div class="spinner"><span></span><span></span><span></span></div><p id="loaderText">Loading…</p></div>
+  <div class="modal hidden" id="modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 id="modalTitle"></h3>
+      <p id="modalText"></p>
+      <div class="modal-actions"><button class="btn btn-ghost" id="modalCancel">Cancel</button><button class="btn btn-primary" id="modalOk">OK</button></div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
